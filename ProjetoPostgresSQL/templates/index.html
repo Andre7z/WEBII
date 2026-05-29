@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Inventário</title>
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Controle de Inventário</h1>
+
+        <!-- FORMULÁRIO -->
+        <article>
+
+            <h2>Adicionar Produto</h2>
+
+            <form action="/adicionar" method="POST">
+
+                <label>
+                    Nome do Produto
+                    <input
+                        type="text"
+                        name="nome"
+                        placeholder="Digite o nome"
+                        required>
+                </label>
+
+                <label>
+                    Preço
+                    <input
+                        type="number"
+                        step="0.01"
+                        name="preco"
+                        placeholder="0.00"
+                        required>
+                </label>
+
+                <label>
+                    Quantidade
+                    <input
+                        type="number"
+                        name="quantidade"
+                        placeholder="0"
+                        required>
+                </label>
+
+                <button type="submit">
+                    Adicionar
+                </button>
+
+            </form>
+
+        </article>
+
+        <!-- TABELA -->
+        <article>
+
+            <h2>Produtos</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Preço</th>
+                        <th>Quantidade</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in inventario %}
+
+                    <tr>
+
+                        <td>{{ item[0] }}</td>
+
+                        <td>{{ item[1] }}</td>
+
+                        <td>
+                            R$ {{ item[2] }}
+                        </td>
+
+                        <td>{{ item[3] }}</td>
+
+                        <td>
+
+                            <a
+                                href="/alterar/{{ item[0] }}/1"
+                                role="button">
+                                +
+                            </a>
+
+                            <a
+                                href="/alterar/{{ item[0] }}/-1"
+                                role="button"
+                                class="secondary">
+                                -
+                            </a>
+
+                            <a
+                                href="/excluir/{{ item[0] }}"
+                                role="button"
+                                class="contrast">
+                                Excluir
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </article>
+
+    </main>
+
+</body>
+
+</html>
